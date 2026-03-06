@@ -1,0 +1,10 @@
+[custom.all.dijkstra]
+type = "local"
+path = "."
+ipkg = "dijkstra.ipkg"
+test = "test/test.ipkg"
+
+[custom.all.dijkstra-test]
+type = "local"
+path = "test"
+ipkg = "test.ipkg"
