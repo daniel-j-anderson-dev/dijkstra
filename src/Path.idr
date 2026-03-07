@@ -16,11 +16,12 @@ data Path: (vertex -> vertex -> Type) -> vertex -> vertex -> Type where
   AddEdgeToPath:
     {source, middle,destination: vertex} ->
     {edge: vertex -> vertex -> Type } ->
-    (path: Path edge source middle) -> 
-    (nextEdge: edge middle destination) ->
+    Path edge source middle -> 
+    edge middle destination ->
     Path edge source destination
 
 public export
 totalWeight: Graph edge -> Path edge source destination -> Nat
 totalWeight graph (EmptyPath v) = 0
-totalWeight graph (AddEdgeToPath remainingPath nextEdge) = (totalWeight graph remainingPath) + (graph.weight nextEdge)
+totalWeight graph (AddEdgeToPath remaining current) = totalWeight graph remaining + weight graph current
+
