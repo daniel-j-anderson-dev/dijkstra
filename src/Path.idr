@@ -1,3 +1,8 @@
+module Path
+
+||| The definition of a path between a source vertex and a destination vertex
+||| @ vertex The Type of vertexes in that graph this `Path` exists in
+||| @ edge The definition of the graph that this `Path` exists in. 
 data Path:
   {vertex: Type} ->
   (edge: vertex -> vertex -> Type) ->
@@ -5,16 +10,16 @@ data Path:
   (destination: vertex) ->
   Type
   where
-  -- Base case: A path from 'v' to 'v' (empty).
-  -- Note: 'edge' is here so the type matches, even if it's not used in this case.
+  ||| Base case: A path from 'v' to 'v' (empty).
+  ||| Note: 'edge' is here so the type matches, even if it's not used in this case.
   EmptyPath: (v: vertex) -> Path edge v v
 
-  -- Inductive case:
-  -- If we have a path from 'a' to 'b',
-  -- and an edge exists from 'b' to 'c',
-  -- we now have a path from 'a' to 'c'.
+  ||| Inductive case:
+  ||| If we have a path from 'a' to 'b',
+  ||| and an edge exists from 'b' to 'c',
+  ||| we now have a path from 'a' to 'c'.
   AddEdgeToPath:
     {middle: vertex} -> 
-    (p: Path edge source middle) -> 
-    (e: edge middle destination) -> 
+    (path: Path edge source middle) -> 
+    (newEdge: edge middle destination) -> 
     Path edge source destination
