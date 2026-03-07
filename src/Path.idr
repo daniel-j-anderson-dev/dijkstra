@@ -1,8 +1,11 @@
 module Path
 
+import Graph
+
 ||| The definition of a path between a source vertex and a destination vertex
 ||| @ vertex The Type of vertexes in that graph this `Path` exists in
 ||| @ edge The definition of the graph that this `Path` exists in. 
+public export
 data Path:
   {vertex: Type} ->
   (edge: vertex -> vertex -> Type) ->

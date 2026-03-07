@@ -1,5 +1,6 @@
 module Graph
 
+public export
 record Graph
   {vertex: Type}
   (edge: vertex -> vertex -> Type)
