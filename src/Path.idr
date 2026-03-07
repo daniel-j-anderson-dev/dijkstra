@@ -14,7 +14,7 @@ data Path: (vertex -> vertex -> Type) -> vertex -> vertex -> Type where
   ||| and an edge exists from 'b' to 'c',
   ||| we now have a path from 'a' to 'c'.
   AddEdgeToPath:
-    {source, destination, middle: vertex} ->
+    {source, middle,destination: vertex} ->
     {edge: vertex -> vertex -> Type } ->
     (path: Path edge source middle) -> 
     (nextEdge: edge middle destination) ->
@@ -23,4 +23,4 @@ data Path: (vertex -> vertex -> Type) -> vertex -> vertex -> Type where
 public export
 totalWeight: Graph edge -> Path edge source destination -> Nat
 totalWeight graph (EmptyPath v) = 0
-totalWeight graph (AddEdgeToPath remainingPath nextEdge) = (totalWeight graph remainingPath) + (weight graph nextEdge)
+totalWeight graph (AddEdgeToPath remainingPath nextEdge) = (totalWeight graph remainingPath) + (graph.weight nextEdge)
