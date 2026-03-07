@@ -1,10 +1,7 @@
 module Graph
 
 public export
-record Graph
-  {vertex: Type}
-  (edge: vertex -> vertex -> Type)
-  where
+record Graph (edge: vertex -> vertex -> Type) where
   constructor NewGraph
   
   ||| returns a list all outgoing edges for a given source vertex.
