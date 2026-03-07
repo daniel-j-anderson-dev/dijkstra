@@ -28,7 +28,12 @@ record Graph
   constructor NewGraph
   
   -- returns a list all outgoing edges for a given source vertex.
-  -- each outgoing edge is a (vertex, weight, proof of edge) dependant tuple
+  -- each outgoing edge is a dependant tuple containing:
+  -- (
+  --   destination vertex,
+  --   weight of edge between source and destination,
+  --   proof of edge of edge between source and destination
+  -- )
   outGoingEdges:
     (source: vertex) ->
     List (destination: vertex ** (weight: Nat ** edge source destination))
