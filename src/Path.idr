@@ -38,13 +38,23 @@ totalWeight:
 totalWeight graph (EmptyPath v) = 0
 totalWeight graph (AddEdgeToPath remaining current) = totalWeight graph remaining + weight graph current
 
--- a proposition that a specific path on a graph is the shortest
+-- a proposition that a path is shorter than every other path
 public export
-shortest :
+IsShortest :
   {vertex     : Type} ->
   {start, end : vertex} ->
   {edge       : vertex -> vertex -> Type} ->
   (graph      : Graph edge) ->
   (path       : Path edge start end) ->
   Type
-shortest graph path = (otherPath: Path edge start end) -> totalWeight graph path `LTE` totalWeight graph otherPath 
+IsShortest graph path = (otherPath: Path edge start end) -> totalWeight graph path `LTE` totalWeight graph otherPath 
+
+-- A dependant pair containing a path and proof that path is the shortest
+public export
+Shortest :
+  {vertex     : Type} ->
+  {edge       : vertex -> vertex -> Type} ->
+  (graph : Graph edge) ->
+  (start, end : vertex) ->
+  Type
+Shortest graph start end = (p : Path edge start end ** IsShortest graph p)
